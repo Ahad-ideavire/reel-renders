@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Noto Sans Devanagari,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,8,50,50,110,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:02.76,Default,,0,0,0,,मैनहोल का ढक्कन गोल क्यों होता है?
+Dialogue: 0,0:00:02.93,0:00:06.92,Default,,0,0,0,,अगर ये चौकोर होता, तो एक दिन अपने ही गड्ढे में गिर जाता।
+Dialogue: 0,0:00:07.09,0:00:10.95,Default,,0,0,0,,चौकोर ढक्कन की तिरछी लंबाई, उसकी साइड से ज़्यादा होती है।
+Dialogue: 0,0:00:11.12,0:00:15.22,Default,,0,0,0,,यानी उसे टेढ़ा करके सीधे नीचे गिराया जा सकता है।
+Dialogue: 0,0:00:15.39,0:00:19.55,Default,,0,0,0,,लेकिन गोल ढक्कन की हर तरफ़ की चौड़ाई बिल्कुल बराबर होती है।
+Dialogue: 0,0:00:19.72,0:00:25.83,Default,,0,0,0,,इसलिए वो चाहे जैसे घुमाओ, कभी अंदर नहीं गिर सकता।
+Dialogue: 0,0:00:26.00,0:00:30.40,Default,,0,0,0,,और भारी होने पर भी, उसे लुढ़काकर आसानी से ले जाया जाता है।
+Dialogue: 0,0:00:30.57,0:00:33.44,Default,,0,0,0,,यही है गोल ढक्कन का राज़।
