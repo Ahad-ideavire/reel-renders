@@ -1,0 +1,59 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      scene: {description: "scene folder", default: "manhole"}
+      start: {description: "first frame", default: "1"}
+      end: {description: "last frame", default: "8"}
+      step: {description: "frame step", default: "1"}
+      samples: {description: "Cycles samples", default: "32"}
+      chunks: {description: "parallel jobs (max 20)", default: "2"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          n=int("${{ inputs.chunks }}"); print("matrix="+json.dumps({"chunk":list(range(n))}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libxxf86vm1 libxfixes3 libegl1
+          curl -sL https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz | tar xJ
+          mv blender-5.3.0-linux-x64 blender
+      - name: Render my frames
+        run: |
+          mkdir -p out
+          n=${{ inputs.chunks }}; c=${{ matrix.chunk }}; i=0
+          for f in $(seq ${{ inputs.start }} ${{ inputs.step }} ${{ inputs.end }}); do
+            if [ $((i % n)) -eq $c ]; then
+              ./blender/blender -b -P ${{ inputs.scene }}/scene.py -- $f out/$(printf %05d $f).png ${{ inputs.samples }} 2>&1 | grep -E "RENDERED|Error|Traceback" || true
+            fi
+            i=$((i+1))
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.chunk }}", path: out, retention-days: 3}
+  video:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: all, pattern: "frames-*", merge-multiple: true}
+      - name: Encode
+        run: |
+          ls all | wc -l
+          ffmpeg -y -framerate 30 -pattern_type glob -i 'all/*.png' -c:v libx264 -crf 18 -pix_fmt yuv420p video.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: video.mp4, retention-days: 7}
