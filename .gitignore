@@ -1,2 +1,12 @@
 test*.png
 *.blend1
+all/
+dl/
+fr/
+ref/
+l_*.png
+t_*.png
+*sheet*.png
+*.mp4
+cap_local.ass
+c[0-9]*.png
